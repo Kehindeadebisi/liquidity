@@ -1,5 +1,15 @@
 import streamlit as st
 
+def compute_confidence_bounds(prediction, rolling_vol, z=1.0):
+    """
+    z = confidence multiplier
+    1.0 ≈ 68%
+    1.65 ≈ 90%
+    """
+    lower = prediction - z * rolling_vol
+    upper = prediction + z * rolling_vol
+    return lower, upper
+
 def scenario_selector(prediction, lower, upper):
     st.subheader("Liquidity Planning Scenarios")
 
@@ -26,3 +36,4 @@ def scenario_selector(prediction, lower, upper):
             f"{upper:,.0f}",
             help="Upside availability"
         )
+

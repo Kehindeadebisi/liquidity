@@ -5,7 +5,7 @@ from utils.scenarios import apply_scenario
 from utils.explainability import explain_prediction
 from utils.alerts import check_alerts
 from utils.predictor import confidence_band
-from components.scenarios import scenario_selector
+from components.scenarios import scenario_selector, compute_confidence_bounds
 
 st.set_page_config(page_title="Liquidity Decision Support", layout="wide")
 
@@ -57,6 +57,13 @@ from components.charts import (
     plot_driver_contributions
 )
 
+rolling_vol = row["Rolling_Vol_30"]
+
+lower_bound, upper_bound = compute_confidence_bounds(
+    prediction=prediction,
+    rolling_vol=rolling_vol,
+    z=1.65  # 90% confidence
+)
 
 scenario_selector(
     prediction=prediction,
