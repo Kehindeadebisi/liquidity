@@ -52,10 +52,10 @@ if alerts:
 else:
     st.success("No critical risks detected")
 
-from components.charts import (
-    plot_history_with_forecast,
-    plot_driver_contributions
-)
+# from components.charts import (
+#     plot_history_with_forecast,
+#     plot_driver_contributions
+# )
 
 rolling_vol = row["Rolling_Vol_30"]
 
