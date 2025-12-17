@@ -9,7 +9,7 @@ from components.scenarios import scenario_selector, compute_confidence_bounds
 
 st.set_page_config(page_title="Liquidity Decision Support", layout="wide")
 
-st.title("Daily Liquidity Forecasting – Decision Support")
+st.title("Daily Liquidity Forecast")
 
 # Sidebar
 currency = st.sidebar.selectbox("Currency", ["KES", "USD"])
